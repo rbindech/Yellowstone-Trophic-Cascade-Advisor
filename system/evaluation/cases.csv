@@ -1,0 +1,50 @@
+id,category,description,operation,args,expected,rationale
+Q01,query,Carnivores with no predator,apex,,cougar;eagle;wolf,Wolf and cougar are eaten by nobody; coyote and red fox are eaten; the eagle is not eaten
+Q02,query,What the wolf depends on,indirect,wolf,aspen;beaver;bison;coyote;elk;grass;mule_deer;pronghorn;sagebrush;vole;willow,"Six prey, then their plants and the coyote's vole"
+Q03,query,What the cougar depends on,indirect,cougar,aspen;coyote;elk;grass;mule_deer;pronghorn;red_fox;sagebrush;vole;willow,"Five prey, then plants and voles; no bison, no beaver"
+Q04,query,What the coyote depends on,indirect,coyote,grass;pronghorn;sagebrush;vole,"Vole and pronghorn, then grass and sagebrush"
+Q05,query,What the eagle depends on,indirect,eagle,grass;pronghorn;sagebrush;vole,Same prey as the coyote
+Q06,query,What the red fox depends on,indirect,red_fox,grass;vole,Vole then grass
+Q07,query,What the bison depends on,indirect,bison,grass,Eats grass only
+Q08,query,What a plant depends on,indirect,willow,-,Producers eat nothing
+Q09,query,Competing pairs (18),competes,,beaver+elk;beaver+mule_deer;bison+elk;bison+pronghorn;bison+vole;cougar+coyote;cougar+eagle;cougar+wolf;coyote+eagle;coyote+red_fox;coyote+wolf;eagle+red_fox;eagle+wolf;elk+mule_deer;elk+pronghorn;elk+vole;mule_deer+pronghorn;pronghorn+vole,"Pairs eating a common species: elk, pronghorn, vole (predators); grass, willow, sagebrush, aspen (herbivores)"
+Q10,query,Herbivores with a single predator,sole_control,,wolf>beaver;wolf>bison,"Elk, mule deer, pronghorn and vole each have at least two predators"
+Q11,query,Herbivores without predator in the baseline,uncontrolled,,-,Every herbivore is eaten
+Q12,query,Exposed plants in the baseline,exposed,,-,No uncontrolled herbivore
+Q13,query,Animals cut off from plants in the baseline,cut_off,,-,Every animal reaches a plant
+R01,removal,Remove the wolf,remove,wolf,released=beaver;bison|exposed=aspen;grass;willow|cut_off=-|impact=5,Beaver and bison lose their only predator; elk and mule deer keep the cougar
+R02,removal,Remove the cougar,remove,cougar,released=-|exposed=-|cut_off=-|impact=0,The wolf still eats elk and mule deer
+R03,removal,Remove the coyote,remove,coyote,released=-|exposed=-|cut_off=-|impact=0,Other predators remain for vole and pronghorn
+R04,removal,Remove the eagle,remove,eagle,released=-|exposed=-|cut_off=-|impact=0,Other predators remain
+R05,removal,Remove the red fox,remove,red_fox,released=-|exposed=-|cut_off=-|impact=0,The vole keeps two predators
+R06,removal,Remove the elk,remove,elk,released=-|exposed=-|cut_off=-|impact=0,Wolf and cougar have other prey
+R07,removal,Remove the bison,remove,bison,released=-|exposed=-|cut_off=-|impact=0,The wolf has other prey
+R08,removal,Remove the mule deer,remove,mule_deer,released=-|exposed=-|cut_off=-|impact=0,Wolf and cougar have other prey
+R09,removal,Remove the pronghorn,remove,pronghorn,released=-|exposed=-|cut_off=-|impact=0,Coyote and eagle still eat voles
+R10,removal,Remove the beaver,remove,beaver,released=-|exposed=-|cut_off=-|impact=0,The wolf has other prey
+R11,removal,Remove the vole,remove,vole,released=-|exposed=-|cut_off=red_fox|impact=1,The red fox eats only voles; coyote and eagle still have pronghorn
+R12,removal,Remove the grass,remove,grass,released=-|exposed=-|cut_off=bison;red_fox;vole|impact=3,Bison and vole eat only grass; the fox follows the vole
+R13,removal,Remove the willow,remove,willow,released=-|exposed=-|cut_off=-|impact=0,Every herbivore has another plant
+R14,removal,Remove the aspen,remove,aspen,released=-|exposed=-|cut_off=-|impact=0,Every herbivore has another plant
+R15,removal,Remove the sagebrush,remove,sagebrush,released=-|exposed=-|cut_off=-|impact=0,Every herbivore has another plant
+R16,removal,Remove willow and aspen together,remove,willow;aspen,released=-|exposed=-|cut_off=beaver|impact=1,The beaver eats only these two plants
+R17,removal,Remove wolf and cougar together,remove,wolf;cougar,released=beaver;bison;elk;mule_deer|exposed=aspen;grass;sagebrush;willow|cut_off=-|impact=8,Elk and mule deer lose their last predators; pronghorn keeps coyote and eagle
+R18,removal,"Remove coyote, eagle and red fox",remove,coyote;eagle;red_fox,released=vole|exposed=grass|cut_off=-|impact=2,The vole loses all three predators; pronghorn keeps wolf and cougar
+R19,removal,Remove vole and pronghorn together,remove,vole;pronghorn,released=-|exposed=-|cut_off=coyote;eagle;red_fox|impact=3,"Coyote, eagle and fox lose all their food"
+R20,removal,Remove sagebrush and grass together,remove,sagebrush;grass,released=-|exposed=-|cut_off=bison;coyote;eagle;pronghorn;red_fox;vole|impact=6,Six animals lose every plant they depend on
+L01,law,Wolf eats aspen,assert,wolf;aspen,reject,A carnivore eats only animals
+L02,law,Elk eats wolf,assert,elk;wolf,reject,A herbivore eats only plants
+L03,law,Aspen eats vole,assert,aspen;vole,reject,A producer eats nothing
+L04,law,Coyote eats elk,assert,coyote;elk,accept,Coyotes take very young elk calves (source S3)
+L05,law,Wolf eats red fox,assert,wolf;red_fox,accept,"A carnivore eats an animal; wolves have killed red foxes (S2, S10 reports)"
+L06,law,Vole eats willow,assert,vole;willow,accept,A herbivore eats a plant
+L07,law,Beaver eats vole,assert,beaver;vole,reject,A herbivore eats only plants
+L08,law,Coyote eats grass,assert,coyote;grass,reject,A carnivore eats only animals
+L09,law,Eagle eats vole (already known),assert,eagle;vole,accept,Existing link is accepted unchanged
+L10,law,Eagle eats coyote,assert,eagle;coyote,accept,A carnivore eats an animal
+L11,law,Bison eats pronghorn,assert,bison;pronghorn,reject,A herbivore eats only plants
+L12,law,Cougar eats sagebrush,assert,cougar;sagebrush,reject,A carnivore eats only animals
+L13,law,Mule deer eats aspen,assert,mule_deer;aspen,accept,A herbivore eats a plant
+E01,robustness,Remove an unknown species,remove,bear,error,The system must refuse and name the species
+E02,robustness,Assert a link with an unknown species,assert,wolf;bear,error,The system must refuse and name the species
+E03,robustness,Ask about an unknown species,indirect,bear,error,The system must refuse and name the species

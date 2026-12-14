@@ -1,0 +1,7 @@
+id,statement,species,predator,observed,source,predicted,verdict
+V1,"After wolves returned, elk numbers decreased",elk,wolf,decrease,S5,decrease,match
+V2,"After wolves returned, willow and other woody browse grew taller and more numerous along streams",willow,wolf,increase,"S5, S7",increase,match
+V3,"Without wolves, aspen recruitment almost disappeared; it recovered in some places once wolves returned",aspen,wolf,increase,"S5, S7",increase,match
+V4,"After wolves returned, beaver numbers increased",beaver,wolf,increase,S5,decrease,contradiction
+V5,"After wolves returned, the coyote population decreased by as much as 50%",coyote,wolf,decrease,S8,decrease,match
+V6,"NPS suggests red fox numbers increased after wolves returned, because coyote competition fell",red_fox,wolf,increase,S3,none,not predicted

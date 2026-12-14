@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yellowstone Trophic Cascade Advisor</title>
+<style>
+:root{--ink:#1F2933;--muted:#5B6770;--acc:#1F6F5C;--bg:#FAFAF7;--line:#D9DEE2;--red:#B3402A;--carn:#E8A838;--herb:#7FD6BF;--prod:#B7DD7A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+header{padding:22px 32px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:var(--muted)}
+main{display:grid;grid-template-columns:380px 1fr;gap:24px;padding:24px 32px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+h2{margin:0 0 10px;font-size:17px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{flex:1;padding:8px 6px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+label.chk{display:inline-flex;align-items:center;gap:6px;margin:3px 10px 3px 0;padding:3px 10px;border-radius:999px;cursor:pointer;font-size:15px}
+label.carnivore{background:var(--carn)}label.herbivore{background:var(--herb)}label.producer{background:var(--prod)}
+select,button.run{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;width:100%;margin:4px 0 10px}
+button.run{background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer;font-weight:600}
+button.run:hover{filter:brightness(1.08)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.chip{display:inline-block;padding:2px 12px;border-radius:999px;background:#E3E7EA;margin:2px 4px 2px 0;font-size:15px}
+.chip.red{background:#F3D3CC}
+.banner{padding:12px 16px;border-radius:12px;font-weight:700;margin-bottom:12px}
+.banner.ok{background:#CFE8DD;color:#14513F}.banner.no{background:#F3D3CC;color:#8A2B18}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.stat{background:#F4F6F7;border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+pre{background:#EEF1F3;border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0 0}
+.muted{color:var(--muted)}.err{color:var(--red);font-weight:600}
+.legend span{display:inline-block;width:14px;height:14px;border-radius:4px;margin:0 6px 0 12px;vertical-align:-2px}
+svg{width:100%;height:auto}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Yellowstone Trophic Cascade Advisor</h1>
+  <p>A knowledge-based system: rules, ontology and graph analysis over one Yellowstone food web.</p>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab on" data-p="p1">Remove species</button>
+        <button class="tab" data-p="p2">Check a link</button>
+        <button class="tab" data-p="p3">Questions</button>
+      </div>
+      <div class="panel on" id="p1">
+        <h2>What if these species disappear?</h2>
+        <div id="species-checks"></div>
+        <button class="run" id="run-remove">Run scenario</button>
+      </div>
+      <div class="panel" id="p2">
+        <h2>Is this feeding link possible?</h2>
+        <label>Eater</label><select id="eater"></select>
+        <label>Eaten</label><select id="eaten"></select>
+        <button class="run" id="run-assert">Check against the natural laws</button>
+        <p class="muted">Laws: carnivores eat only animals, herbivores eat only plants, producers eat nothing.</p>
+      </div>
+      <div class="panel" id="p3">
+        <h2>Ask the knowledge base</h2>
+        <select id="what">
+          <option value="apex">Which carnivores have no predator?</option>
+          <option value="sole_control">Which herbivores have a single predator?</option>
+          <option value="competes">Which species compete for the same food?</option>
+          <option value="indirect">What does this species depend on?</option>
+        </select>
+        <select id="arg"></select>
+        <button class="run" id="run-ask">Ask</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Impact of removing each species</h2>
+      <table id="rank"><tr><th>Species</th><th>Impact</th><th>Mechanism</th></tr></table>
+      <p class="muted" style="margin:8px 0 0">Impact = released herbivores + exposed plants + animals cut off from every plant.</p>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <div id="svg"></div>
+      <p class="muted legend" style="margin:6px 0 0"><span style="background:var(--carn)"></span>carnivore<span style="background:var(--herb)"></span>herbivore<span style="background:var(--prod)"></span>producer<span style="background:#fff;border:2px solid var(--red)"></span>affected</p>
+    </div>
+    <div class="card" id="out"><p class="muted">Pick a scenario on the left and run it.</p></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const chips = (a, cls) => a.length ? a.map(x => '<span class="chip ' + (cls||'') + '">' + x + '</span>').join('') : '<span class="muted">none</span>';
+let SPECIES = [];
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || 'request failed');
+  return j;
+}
+function show(html, svg) { $('out').innerHTML = html; if (svg) $('svg').innerHTML = svg; }
+function fail(e) { $('out').innerHTML = '<p class="err">' + e.message + '</p>'; }
+
+async function init() {
+  const s = await api('/api/state');
+  SPECIES = s.species;
+  $('svg').innerHTML = s.svg;
+  $('species-checks').innerHTML = SPECIES.map(x =>
+    '<label class="chk ' + x.kind + '"><input type="checkbox" value="' + x.name + '">' + x.name + '</label>').join('');
+  const opts = SPECIES.map(x => '<option>' + x.name + '</option>').join('');
+  $('eater').innerHTML = opts; $('eaten').innerHTML = opts; $('arg').innerHTML = opts;
+  $('eater').value = 'wolf'; $('eaten').value = 'aspen';
+  $('rank').innerHTML = '<tr><th>Species</th><th>Impact</th><th>Mechanism</th></tr>' +
+    s.ranking.map(r => '<tr><td>' + r.species + '</td><td><b>' + r.impact + '</b></td><td>' + r.mechanism + '</td></tr>').join('');
+}
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t.dataset.p));
+});
+
+$('run-remove').onclick = async () => {
+  const names = [...document.querySelectorAll('#species-checks input:checked')].map(x => x.value);
+  if (!names.length) return fail(new Error('Select at least one species.'));
+  try {
+    const r = await api('/api/remove', {species: names});
+    show('<h2>Scenario: remove ' + r.removed.join(' and ') + '</h2><div class="grid">' +
+      '<div class="stat"><b>Released</b>' + chips(r.released, 'red') + '</div>' +
+      '<div class="stat"><b>Exposed plants</b>' + chips(r.exposed, 'red') + '</div>' +
+      '<div class="stat"><b>Cut off</b>' + chips(r.cut_off, 'red') + '</div>' +
+      '<div class="stat"><b>Impact</b><span style="font-size:26px;font-weight:700">' + r.impact + '</span> <span class="muted">' + r.mechanism + '</span></div></div>' +
+      (r.explanation.length ? '<b>Why</b><pre>' + r.explanation.join('\n') + '</pre>' : '<p class="muted">No consequence follows from the rules.</p>'), r.svg);
+  } catch (e) { fail(e); }
+};
+
+$('run-assert').onclick = async () => {
+  try {
+    const r = await api('/api/assert', {eater: $('eater').value, eaten: $('eaten').value});
+    let h = '<div class="banner ' + (r.accepted ? 'ok' : 'no') + '">' + r.eater + ' eats ' + r.eaten + ': ' + (r.accepted ? 'ACCEPTED' : 'REJECTED') + '</div><p>' + r.message + '</p>';
+    if (r.rule_violations.length) h += '<p><b>Rule engine</b></p><pre>' + r.rule_violations.join('\n') + '</pre>';
+    if (r.ontology_clashes.length) h += '<p><b>Ontology reasoner</b></p><pre>' + r.ontology_clashes.join('\n') + '</pre>';
+    h += '<p class="muted">Rule engine and ontology ' + (r.engines_agree ? 'agree.' : '<span class="err">disagree.</span>') + '</p>';
+    if (r.accepted && !r.already_known) h += '<p><b>New indirect links</b> ' + chips(r.new_indirect.map(p => p.join(' → '))) + '</p><p><b>New competition</b> ' + chips(r.new_competes.map(p => p.join(' / '))) + '</p>';
+    show(h, r.svg);
+  } catch (e) { fail(e); }
+};
+
+$('run-ask').onclick = async () => {
+  const w = $('what').value;
+  try {
+    const r = await api('/api/ask?what=' + w + (w === 'indirect' ? '&arg=' + $('arg').value : ''));
+    show('<h2>' + $('what').selectedOptions[0].text + (w === 'indirect' ? ' (' + r.arg + ')' : '') + '</h2>' + chips(r.result));
+  } catch (e) { fail(e); }
+};
+init().catch(fail);
+</script>
+</body>
+</html>

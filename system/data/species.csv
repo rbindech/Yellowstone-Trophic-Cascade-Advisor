@@ -1,0 +1,16 @@
+name,kind,habitat,scientific
+wolf,carnivore,riverbank,Canis lupus
+cougar,carnivore,forest_edge,Puma concolor
+coyote,carnivore,grassland,Canis latrans
+eagle,carnivore,grassland,Aquila chrysaetos
+red_fox,carnivore,grassland,Vulpes vulpes
+elk,herbivore,riverbank,Cervus canadensis
+bison,herbivore,grassland,Bison bison
+mule_deer,herbivore,shrubsteppe,Odocoileus hemionus
+pronghorn,herbivore,shrubsteppe,Antilocapra americana
+beaver,herbivore,riverbank,Castor canadensis
+vole,herbivore,grassland,Microtus spp.
+willow,producer,,Salix spp.
+aspen,producer,,Populus tremuloides
+grass,producer,,Poaceae
+sagebrush,producer,,Artemisia tridentata

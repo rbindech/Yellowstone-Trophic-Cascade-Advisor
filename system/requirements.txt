@@ -1,0 +1,6 @@
+rdflib>=7.0
+owlrl>=7.1
+networkx>=3.0
+matplotlib>=3.7
+# optional, only to regenerate the web app screenshots:
+# playwright>=1.40

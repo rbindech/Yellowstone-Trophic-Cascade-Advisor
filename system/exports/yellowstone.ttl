@@ -1,0 +1,137 @@
+@prefix : <http://example.org/yellowstone#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/yellowstone> a owl:Ontology ;
+    rdfs:label "Yellowstone trophic cascade ontology" .
+
+:cougar a :Carnivore ;
+    :eats :coyote,
+        :elk,
+        :mule_deer,
+        :pronghorn,
+        :red_fox ;
+    :livesIn :forest_edge ;
+    :scientificName "Puma concolor" .
+
+:eagle a :Carnivore ;
+    :eats :pronghorn,
+        :vole ;
+    :livesIn :grassland ;
+    :scientificName "Aquila chrysaetos" .
+
+:livesIn a owl:ObjectProperty ;
+    rdfs:domain :Animal ;
+    rdfs:range :Habitat .
+
+:scientificName a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:wolf a :Carnivore ;
+    :eats :beaver,
+        :bison,
+        :coyote,
+        :elk,
+        :mule_deer,
+        :pronghorn ;
+    :livesIn :riverbank ;
+    :scientificName "Canis lupus" .
+
+:beaver a :Herbivore ;
+    :eats :aspen,
+        :willow ;
+    :livesIn :riverbank ;
+    :scientificName "Castor canadensis" .
+
+:bison a :Herbivore ;
+    :eats :grass ;
+    :livesIn :grassland ;
+    :scientificName "Bison bison" .
+
+:eatsIndirectly a owl:ObjectProperty,
+        owl:TransitiveProperty .
+
+:forest_edge a :Habitat .
+
+:red_fox a :Carnivore ;
+    :eats :vole ;
+    :livesIn :grassland ;
+    :scientificName "Vulpes vulpes" .
+
+:aspen a :Producer ;
+    :scientificName "Populus tremuloides" .
+
+:coyote a :Carnivore ;
+    :eats :pronghorn,
+        :vole ;
+    :livesIn :grassland ;
+    :scientificName "Canis latrans" .
+
+:eats a owl:ObjectProperty ;
+    rdfs:domain :Animal ;
+    rdfs:range :Organism ;
+    rdfs:subPropertyOf :eatsIndirectly ;
+    owl:inverseOf :eatenBy .
+
+:elk a :Herbivore ;
+    :eats :aspen,
+        :grass,
+        :willow ;
+    :livesIn :riverbank ;
+    :scientificName "Cervus canadensis" .
+
+:mule_deer a :Herbivore ;
+    :eats :sagebrush,
+        :willow ;
+    :livesIn :shrubsteppe ;
+    :scientificName "Odocoileus hemionus" .
+
+:sagebrush a :Producer ;
+    :scientificName "Artemisia tridentata" .
+
+:shrubsteppe a :Habitat .
+
+:Organism a owl:Class .
+
+:Plant rdfs:subClassOf :Organism .
+
+:riverbank a :Habitat .
+
+:vole a :Herbivore ;
+    :eats :grass ;
+    :livesIn :grassland ;
+    :scientificName "Microtus spp." .
+
+:willow a :Producer ;
+    :scientificName "Salix spp." .
+
+:Producer rdfs:subClassOf :Plant .
+
+:grass a :Producer ;
+    :scientificName "Poaceae" .
+
+:pronghorn a :Herbivore ;
+    :eats :grass,
+        :sagebrush ;
+    :livesIn :shrubsteppe ;
+    :scientificName "Antilocapra americana" .
+
+:Animal rdfs:subClassOf :Organism ;
+    owl:disjointWith :Plant .
+
+:Carnivore rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Animal ;
+            owl:onProperty :eats ],
+        :Animal ;
+    owl:disjointWith :Herbivore .
+
+:Habitat a owl:Class .
+
+:grassland a :Habitat .
+
+:Herbivore rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Plant ;
+            owl:onProperty :eats ],
+        :Animal .
+

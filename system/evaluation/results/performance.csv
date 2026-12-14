@@ -1,0 +1,5 @@
+n,links,propositional_clauses,rules_ms,ontology_ms,graph_ms,engines_agree
+10,16,90,2.9,96.3,0.2,True
+25,50,600,28.4,202.0,0.8,True
+50,98,2450,188.8,398.7,1.7,True
+100,201,9900,1399.4,960.8,4.6,True

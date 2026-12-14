@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://example.org/yellowstone#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/yellowstone#forest_edge">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Habitat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#cougar">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Carnivore"/>
+    <scientificName>Puma concolor</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#forest_edge"/>
+    <eats rdf:resource="http://example.org/yellowstone#elk"/>
+    <eats rdf:resource="http://example.org/yellowstone#mule_deer"/>
+    <eats rdf:resource="http://example.org/yellowstone#pronghorn"/>
+    <eats rdf:resource="http://example.org/yellowstone#coyote"/>
+    <eats rdf:resource="http://example.org/yellowstone#red_fox"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#livesIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/yellowstone#Animal"/>
+    <rdfs:range rdf:resource="http://example.org/yellowstone#Habitat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#coyote">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Carnivore"/>
+    <scientificName>Canis latrans</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#grassland"/>
+    <eats rdf:resource="http://example.org/yellowstone#vole"/>
+    <eats rdf:resource="http://example.org/yellowstone#pronghorn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#sagebrush">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Producer"/>
+    <scientificName>Artemisia tridentata</scientificName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#Carnivore">
+    <rdfs:subClassOf rdf:resource="http://example.org/yellowstone#Animal"/>
+    <rdfs:subClassOf rdf:nodeID="n895b8b34c9fb41b0ae4efd880e74db36b1"/>
+    <owl:disjointWith rdf:resource="http://example.org/yellowstone#Herbivore"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#vole">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Herbivore"/>
+    <scientificName>Microtus spp.</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#grassland"/>
+    <eats rdf:resource="http://example.org/yellowstone#grass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#eagle">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Carnivore"/>
+    <scientificName>Aquila chrysaetos</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#grassland"/>
+    <eats rdf:resource="http://example.org/yellowstone#vole"/>
+    <eats rdf:resource="http://example.org/yellowstone#pronghorn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#wolf">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Carnivore"/>
+    <scientificName>Canis lupus</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#riverbank"/>
+    <eats rdf:resource="http://example.org/yellowstone#elk"/>
+    <eats rdf:resource="http://example.org/yellowstone#bison"/>
+    <eats rdf:resource="http://example.org/yellowstone#mule_deer"/>
+    <eats rdf:resource="http://example.org/yellowstone#pronghorn"/>
+    <eats rdf:resource="http://example.org/yellowstone#beaver"/>
+    <eats rdf:resource="http://example.org/yellowstone#coyote"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#red_fox">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Carnivore"/>
+    <scientificName>Vulpes vulpes</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#grassland"/>
+    <eats rdf:resource="http://example.org/yellowstone#vole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#elk">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Herbivore"/>
+    <scientificName>Cervus canadensis</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#riverbank"/>
+    <eats rdf:resource="http://example.org/yellowstone#willow"/>
+    <eats rdf:resource="http://example.org/yellowstone#aspen"/>
+    <eats rdf:resource="http://example.org/yellowstone#grass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#bison">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Herbivore"/>
+    <scientificName>Bison bison</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#grassland"/>
+    <eats rdf:resource="http://example.org/yellowstone#grass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#aspen">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Producer"/>
+    <scientificName>Populus tremuloides</scientificName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#Plant">
+    <rdfs:subClassOf rdf:resource="http://example.org/yellowstone#Organism"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#riverbank">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Habitat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#mule_deer">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Herbivore"/>
+    <scientificName>Odocoileus hemionus</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#shrubsteppe"/>
+    <eats rdf:resource="http://example.org/yellowstone#sagebrush"/>
+    <eats rdf:resource="http://example.org/yellowstone#willow"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n895b8b34c9fb41b0ae4efd880e74db36b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/yellowstone#eats"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/yellowstone#Animal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#willow">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Producer"/>
+    <scientificName>Salix spp.</scientificName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#beaver">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Herbivore"/>
+    <scientificName>Castor canadensis</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#riverbank"/>
+    <eats rdf:resource="http://example.org/yellowstone#willow"/>
+    <eats rdf:resource="http://example.org/yellowstone#aspen"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#pronghorn">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Herbivore"/>
+    <scientificName>Antilocapra americana</scientificName>
+    <livesIn rdf:resource="http://example.org/yellowstone#shrubsteppe"/>
+    <eats rdf:resource="http://example.org/yellowstone#sagebrush"/>
+    <eats rdf:resource="http://example.org/yellowstone#grass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#Animal">
+    <rdfs:subClassOf rdf:resource="http://example.org/yellowstone#Organism"/>
+    <owl:disjointWith rdf:resource="http://example.org/yellowstone#Plant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#scientificName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n895b8b34c9fb41b0ae4efd880e74db36b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/yellowstone#eats"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/yellowstone#Plant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#eats">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/yellowstone#Animal"/>
+    <rdfs:range rdf:resource="http://example.org/yellowstone#Organism"/>
+    <rdfs:subPropertyOf rdf:resource="http://example.org/yellowstone#eatsIndirectly"/>
+    <owl:inverseOf rdf:resource="http://example.org/yellowstone#eatenBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#eatsIndirectly">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label>Yellowstone trophic cascade ontology</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#Organism">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#grassland">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Habitat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#Herbivore">
+    <rdfs:subClassOf rdf:resource="http://example.org/yellowstone#Animal"/>
+    <rdfs:subClassOf rdf:nodeID="n895b8b34c9fb41b0ae4efd880e74db36b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#grass">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Producer"/>
+    <scientificName>Poaceae</scientificName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#Producer">
+    <rdfs:subClassOf rdf:resource="http://example.org/yellowstone#Plant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#Habitat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/yellowstone#shrubsteppe">
+    <rdf:type rdf:resource="http://example.org/yellowstone#Habitat"/>
+  </rdf:Description>
+</rdf:RDF>
